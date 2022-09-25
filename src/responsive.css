@@ -1,0 +1,534 @@
+/* FOR DEVICES WITH MORE THAN 992 PIXEL  */
+
+@media (max-width: 992px) {
+  /* NAVBAR  */
+  .navbar {
+    display: none;
+    transition: all 1s ease-in;
+  }
+
+  .navbar-expand {
+    display: block;
+    width: 30vw;
+    transition:all ease .5s;
+  }
+
+  .navbar-phone {
+    height: 70px;
+    width: 100vw;
+    position: fixed;
+    top: 0%;
+    right: 0%;
+    left: 0%;
+  }
+
+  .navbar-background {
+    background-color: #080820;
+  }
+
+  .responsive-logo {
+    display: block;
+    position: absolute;
+    top: 20%;
+    left: 7%;
+    height: 50px;
+  }
+
+  .hamburger {
+    display: block;
+    position: absolute;
+    top: 20%;
+    right: 19%;
+  }
+
+  .hamburger .line1 {
+    width: 27px;
+    height: 2px;
+    background: white;
+    margin: 7px 5px;
+    transition: all 1s ease;
+  }
+
+  .hamburger .line2 {
+    width: 27px;
+    height: 2px;
+    background: white;
+    margin: 9px 5px;
+    transition: all 1s ease;
+  }
+
+  .hamburger .line3 {
+    width: 27px;
+    height: 2px;
+    background: white;
+    margin: 7px 5px;
+    transition: all 1s ease;
+  }
+
+  .toggle {
+    display: block;
+    position: absolute;
+    top: 25%;
+    right: 19%;
+  }
+
+  .toggle .line1 {
+    width: 35px;
+    height: 2px;
+    background-color: #ffffff;
+    margin: 13px;
+    transform: rotate(-45deg) translate(-5px, 6px);
+    background-color: #ffffff;
+    transition: all .5s ease;
+  }
+  .toggle .line2 {
+    transition: all .5s ease;
+    width: 0;
+  }
+  .toggle .line3 {
+    width: 35px;
+    height: 2px;
+    margin: 13px;
+    background-color: #ffffff;
+    transform: rotate(45deg) translate(-5px, -6px);
+    background-color: #ffffff;
+    transition: all .5s ease;
+  }
+
+  /* HOME PAGE  */
+
+  .home {
+    width: 100vw;
+    padding-top: 150px;
+  }
+
+  .home:before {
+    width: 60%;
+  }
+
+  .text {
+    width: 50vw;
+    padding-left: calc(15vw / 2);
+    margin-bottom: 20px;
+  }
+
+  .text h1 {
+    margin-top: 30px;
+    width: 45vw;
+  }
+
+  .text p {
+    width: 40vw;
+  }
+
+  /* ABOUT PAGE  */
+
+  .about {
+    width: 100vw;
+    padding: 100px 0px;
+  }
+
+  .about-image {
+    margin-left: calc(15vw / 2);
+    height: 300px;
+  }
+
+  .about-text {
+    width: 50vw;
+  }
+
+  /* SKILLS PAGE  */
+
+  .skill {
+    width: 100vw;
+  }
+
+  .skill p {
+    width: 60vw;
+  }
+
+  .box {
+    flex-wrap: wrap;
+    padding: 0px 50px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box1 {
+    height: 250px;
+    width: calc(80vw / 2);
+    margin-top: 40px;
+  }
+
+  .box1 p {
+    font-family: sans-serif;
+    width: calc(60vw / 2);
+    font-size: 13px;
+    color: white;
+    line-height: 23px;
+    text-align: justify;
+    margin-left: 45px;
+    margin-top: 18px;
+  }
+}
+
+/* FOR DEVICES WITH MORE THAN 450 PIXEL AND LESS THAN 785 PIXEL  */
+
+@media (min-width: 450px) and (max-width: 785px) {
+  /* NAVBAR  */
+
+  .navbar {
+    display: none;
+  }
+
+  .navbar-expand {
+    display: block;
+    width: 45vw;
+  }
+
+  .navbar-background {
+    background-color: #080820;
+  }
+
+  .home {
+    flex-direction: column;
+  }
+
+  .home:before {
+    width: 70%;
+    right: -15%;
+  }
+
+  .text {
+    width: 75vw;
+  }
+
+  .text h1 {
+    width: 75vw;
+  }
+
+  .text p {
+    width: 70vw;
+  }
+
+  .responsive-logo {
+    display: block;
+    position: absolute;
+    top: 15%;
+    left: 16%;
+    height: 50px;
+  }
+
+  .hamburger {
+    display: block;
+    position: absolute;
+    top: 25%;
+    right: 19%;
+  }
+
+  .hamburger .line1 {
+    width: 30px;
+    height: 2px;
+    background: white;
+    margin: 7px 5px;
+    transition: all 1s ease;
+  }
+
+  .hamburger .line2 {
+    width: 30px;
+    height: 2px;
+    background: white;
+    margin: 9px 5px;
+    transition: all 1s ease;
+  }
+
+  .hamburger .line3 {
+    width: 30px;
+    height: 2px;
+    background: white;
+    margin: 7px 5px;
+    transition: all 1s ease;
+  }
+
+  .toggle {
+    display: block;
+    position: absolute;
+    top: 25%;
+    right: 19%;
+  }
+
+  .toggle .line1 {
+    width: 35px;
+    height: 2px;
+    background-color: #ffffff;
+    margin: 13px;
+    transform: rotate(-45deg) translate(-5px, 6px);
+    background-color: #ffffff;
+    transition: all 1s ease;
+  }
+  .toggle .line2 {
+    transition: all 0.7s ease;
+    width: 0;
+  }
+  .toggle .line3 {
+    width: 35px;
+    height: 2px;
+    margin: 13px;
+    background-color: #ffffff;
+    transform: rotate(45deg) translate(-5px, -6px);
+    background-color: #ffffff;
+    transition: all 1s ease;
+  }
+
+  /* HOME PAGE  */
+
+  .home-image {
+    height: calc(150vw / 2);
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  /* ABOUT PAGE  */
+
+  .about-section {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-image {
+    height: calc(120vw / 2);
+    width: calc(100vw / 2);
+    margin-left: 0px;
+  }
+
+  .about-text {
+    width: 75vw;
+  }
+
+  .about-text h1 {
+    margin-top: 40px;
+  }
+
+  /* SKILL SECTION  */
+
+  .skill {
+    width: 100vw;
+  }
+
+  .skill p {
+    width: 80vw;
+  }
+
+  .box {
+    flex-wrap: wrap;
+    padding: 0px 0px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box1 {
+    height: 250px;
+    width: calc(90vw / 2);
+    margin-top: 40px;
+  }
+
+  .box1 p {
+    font-family: sans-serif;
+    width: calc(75vw / 2);
+    font-size: 11px;
+    color: white;
+    line-height: 20px;
+    text-align: justify;
+    margin-left: 25px;
+    margin-top: 14px;
+  }
+}
+
+/* FOR DEVICES WITH MORE THAN 0 PIXEL AND LESS THAN 450PX */
+
+@media (min-width: 0px) and (max-width: 450px) {
+  /* NAVBAR  */
+
+  .navbar {
+    display: none;
+  }
+
+  .navbar-expand {
+    display: block;
+    width: 70vw;
+  }
+
+  .navbar-background {
+    background-color: #080820;
+  }
+
+  .hamburger {
+    display: block;
+    position: absolute;
+    top: 25%;
+    right: 10%;
+  }
+
+  .hamburger .line1 {
+    width: 25px;
+    height: 2px;
+    background: white;
+    margin: 4px 5px;
+    transition: all 1s ease;
+  }
+
+  .hamburger .line2 {
+    width: 25px;
+    height: 2px;
+    background: white;
+    margin: 9px 5px;
+    transition: all 1s ease;
+  }
+
+  .hamburger .line3 {
+    width: 25px;
+    height: 2px;
+    background: white;
+    margin: 4px 5px;
+    transition: all 1s ease;
+  }
+
+  .toggle {
+    display: block;
+    position: absolute;
+    top: 25%;
+    right: 10%;
+  }
+
+  .toggle .line1 {
+    width: 30px;
+    height: 2px;
+    background-color: #ffffff;
+    margin: 13px;
+    transform: rotate(-45deg) translate(-5px, 6px);
+    background-color: #ffffff;
+    transition: all 1s ease;
+  }
+  .toggle .line2 {
+    transition: all 0.7s ease;
+    width: 0;
+  }
+  .toggle .line3 {
+    width: 30px;
+    height: 2px;
+    margin: 13px;
+    background-color: #ffffff;
+    transform: rotate(45deg) translate(-5px, -6px);
+    background-color: #ffffff;
+    transition: all 1s ease;
+  }
+
+  /* HOME PAGE  */
+
+  .home {
+    flex-direction: column;
+  }
+
+  .home:before {
+    width: 70%;
+    right: -25%;
+  }
+
+  .text {
+    width: 90vw;
+  }
+
+  .text p {
+    font-size: 12px;
+    width: 70vw;
+  }
+
+  .text h1 {
+    width: 75vw;
+  }
+
+  .text h5 {
+    font-size: 20px;
+  }
+
+  .home-image {
+    height: calc(200vw / 2);
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  /* ABOUT PAGE  */
+
+  .about-section {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-image {
+    height: calc(180vw / 2);
+    width: calc(150vw / 2);
+    margin-left: 0px;
+  }
+
+  .about-text {
+    width: 90vw;
+    padding: 0;
+  }
+
+  .about-text h1 {
+    margin-top: 40px;
+  }
+
+  .about-para1 {
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .about-para2 {
+    padding: 0;
+    font-size: 13px;
+    padding-bottom: 20px;
+  }
+
+  .about-table {
+    font-size: 12px;
+    padding-right: 1px;
+  }
+
+  /* SKILLS PAGE  */
+
+  .skill {
+    width: 100vw;
+  }
+
+  .skill p {
+    width: 90vw;
+    font-size: 12px;
+  }
+
+  .box {
+    flex-direction: column;
+    padding: 0px 0px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box1 {
+    height: 250px;
+    width: calc(180vw / 2);
+    margin-top: 40px;
+  }
+
+  .box1 p {
+    font-family: sans-serif;
+    width: calc(150vw / 2);
+    font-size: 13px;
+    color: white;
+    line-height: 22px;
+    text-align: justify;
+    margin-left: 25px;
+    margin-top: 20px;
+  }
+}
