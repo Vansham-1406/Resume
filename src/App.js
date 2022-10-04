@@ -43,6 +43,30 @@ const App = () => {
     changeBackground();
     window.addEventListener("scroll", changeBackground);
   });
+
+  const arr = [
+    {
+      name: "/assets/image/history.png",
+      id: "college",
+      link:"https://www.crypifo.live"
+    },
+    {
+      name: "/assets/image/resume.png",
+      id: "personal",
+      link:"https://www.crypifo.live"
+    },
+    {
+      name: "/assets/image/mail.png",
+      id: "personal",
+      link:"https://www.crypifo.live"
+    },
+  ];
+
+  useEffect(() => {
+    setProt("all");
+  }, []);
+
+  const [prot, setProt] = useState("all");
   return (
     <div>
       <div className="index">
@@ -73,7 +97,7 @@ const App = () => {
               <li>
                 <a href="#portfolio">PORTFOLIO</a>
               </li>
-             <li>
+              <li>
                 <a href="#skills">EDUCATION</a>
               </li>
               <li>
@@ -151,16 +175,14 @@ const App = () => {
                 />
               </svg> */}
               <div
-                // class="hamburger"
                 className={navBar === true ? "toggle" : "hamburger"}
                 onClick={() => {
                   setNavBar(!navBar);
-                  
                 }}
               >
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+                <div className="line1"></div>
+                <div className="line2"></div>
+                <div className="line3"></div>
               </div>
             </div>
             {/* END OF NAVBAR FOR SMALL DEVICE  */}
@@ -223,32 +245,34 @@ const App = () => {
                 <h4>Basic Info</h4>
 
                 <table className="about-table" cellSpacing="20px">
-                  <tr>
-                    <td>Date of Birth : </td>
-                    <td>14 June 2003</td>
-                  </tr>
-                  <tr>
-                    <td>Phone no. : </td>
-                    <td>
-                      <a href="#HI">+91 8095210000</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Email : </td>
-                    <td>
-                      <a href="#HI">vanshamaggarwal6@gmail.com</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Address : </td>
-                    <td>44, Gobind Nagar</td>
-                  </tr>
-                  <tr>
-                    <td>Website : </td>
-                    <td>
-                      <a href="#HI">http://vansham.me/portfolio</a>
-                    </td>
-                  </tr>
+                  <tbody>
+                    <tr>
+                      <td>Date of Birth : </td>
+                      <td>14 June 2003</td>
+                    </tr>
+                    <tr>
+                      <td>Phone no. : </td>
+                      <td>
+                        <a href="#HI">+91 8095210000</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Email : </td>
+                      <td>
+                        <a href="#HI">vanshamaggarwal6@gmail.com</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Address : </td>
+                      <td>44, Gobind Nagar</td>
+                    </tr>
+                    <tr>
+                      <td>Website : </td>
+                      <td>
+                        <a href="#HI">http://vansham.me/portfolio</a>
+                      </td>
+                    </tr>
+                  </tbody>
                 </table>
               </div>
             </div>
@@ -300,9 +324,68 @@ const App = () => {
           {/* START OF PORTFOLIO SECTION  */}
 
           <div className="portfolio" id="portfolio">
-                <h1>Portfolio</h1>
-                <p>Portfolio is certain to make you available and searchable for new clients.
-                  It lets your potential employers find you the moment they get round to using a search engine or looking through candidates.</p>
+            <h1>Portfolio</h1>
+            <p>
+              Portfolio is certain to make you available and searchable for new
+              clients. It lets your potential employers find you the moment they
+              get round to using a search engine or looking through candidates.
+            </p>
+            <div className="port-but">
+              <button
+                value={"all"}
+                onClick={(e) => {
+                  setProt("all");
+                }}
+                className={prot === "all" ? "act" : ""}
+              >
+                All
+              </button>
+              <button
+                value={"college"}
+                onClick={(e) => {
+                  setProt("college");
+                }}
+                className={prot === "college" ? "act" : ""}
+              >
+                College
+              </button>
+              <button
+                value={"personal"}
+                onClick={(e) => {
+                  setProt("personal");
+                }}
+                className={prot === "personal" ? "act" : ""}
+              >
+                Personal
+              </button>
+            </div>  
+            <div>
+              <div className="port-img">
+                  {prot === "all"
+                    ? arr.map((item,index) => 
+                    <div key={index}>
+                      <a href={item.link}>
+                      <img
+                          src={item.name}
+                          alt="Vansham Aggarwal"
+                          className="portfolio-image"
+                      />
+                      </a>
+                    </div>
+                    )
+                    : arr
+                        .filter((it) => it.id === prot)
+                        .map((item,index) => <div key={index}>
+                        <a href={item.link}>
+                        <img
+                          src={item.name}
+                          alt="Vansham Aggarwal"
+                          className="portfolio-image"
+                        />
+                        </a>
+                      </div>)}
+                </div>
+            </div>
           </div>
 
           {/* END OF PORTFOLIO SECTION  */}

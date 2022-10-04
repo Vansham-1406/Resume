@@ -433,4 +433,49 @@ font-weight: 100px;
   line-height: 25px;
 }
 
+.port-img{
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.port-but{
+  display: flex;
+  justify-content: space-between;
+}
+
+.port-but button{
+  margin:40px 20px;
+  background-color: transparent;
+  border: 1px solid white;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  transition: .5s ease-in-out all;
+}
+
+.port-but .act{
+  background-color: #27e278;
+  border: none;
+}
+
+.port-but button:hover{
+  background-color: #27e278;
+  cursor: pointer;
+  border: none;
+}
+
+.portfolio-image{
+  height: 250px;
+  width: 300px;
+  padding: 10px 30px;
+  transition: 2s all ease;
+}
+
+.portfolio-image:hover{
+  transform: rotateX(40deg);
+  cursor: pointer;
+  transition: .5s ease-in-out all;
+}
+
 /* PORTFOLIO SECTION END  */

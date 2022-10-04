@@ -170,6 +170,23 @@
     margin-left: 45px;
     margin-top: 18px;
   }
+
+  /* PORTFOLIO PAGE  */
+  .portfolio{
+    width: 100vw;
+    padding: 100px 0px;
+  }
+
+  .portfolio p{
+    width: 60vw;
+  }
+
+  .portfolio-image{
+    height: 160px;
+    width: 220px;
+    padding: 10px 15px;
+    transition: 2s all ease;
+  }
 }
 
 /* FOR DEVICES WITH MORE THAN 450 PIXEL AND LESS THAN 785 PIXEL  */
@@ -342,6 +359,21 @@
     text-align: justify;
     margin-left: 25px;
     margin-top: 14px;
+  }
+
+  .portfolio{
+    width: 100vw;
+  }
+
+  .portfolio p{
+    width: 80vw;
+  }
+
+  .portfolio-image{
+    height: 140px;
+    width: 200px;
+    padding: 10px 10px;
+    transition: 2s all ease;
   }
 }
 
@@ -530,5 +562,31 @@
     text-align: justify;
     margin-left: 25px;
     margin-top: 20px;
+  }
+
+  .portfolio{
+    width: 100vw;
+  }
+
+  .portfolio p{
+    width: 90vw;
+    font-size: 12px;
+  }
+
+  .portfolio-image{
+    height: 200px;
+    width: calc(80vw);
+    padding: 10px 10px;
+    transition: 2s all ease;
+  }
+
+  .port-but button{
+    margin:40px 10px;
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    font-weight: bold;
+    padding: 10px 10px;
+    transition: .5s ease-in-out all;
   }
 }
