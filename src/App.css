@@ -486,6 +486,7 @@ font-weight: 100px;
   display: flex;
   margin-top: 20px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .edu-box{
@@ -513,8 +514,8 @@ font-weight: 100px;
 }
 
 .edu-box p{
-  text-align: justify;
   width: 250px;
+  text-align: justify;
   font-size: 13px;
 }
 

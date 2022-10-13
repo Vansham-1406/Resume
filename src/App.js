@@ -121,12 +121,12 @@ const App = () => {
                   icon={faMobileButton}
                   className="navbar-font"
                 />
-                <a href="#HI">+91 8095210000</a>
+                <a href="tel:+918095210000">+91 8095210000</a>
               </li>
 
               <li>
                 <FontAwesomeIcon icon={faEnvelope} className="navbar-font" />
-                <a href="#HI">vanshamaggarwal</a>
+                <a href="mailto:vanshamaggarwal6@gmail.com">vanshamaggarwal</a>
               </li>
               <li>
                 <span className="navbar-font">
@@ -244,13 +244,13 @@ const App = () => {
                     <tr>
                       <td>Phone no. : </td>
                       <td>
-                        <a href="#HI">+91 8095210000</a>
+                        <a href="tel:+918095210000">+91 8095210000</a>
                       </td>
                     </tr>
                     <tr>
                       <td>Email : </td>
                       <td>
-                        <a href="#HI">vanshamaggarwal6@gmail.com</a>
+                        <a href="mailto:vanshamaggarwal6@gmail.com">vanshamaggarwal6@gmail.com</a>
                       </td>
                     </tr>
                     <tr>

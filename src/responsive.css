@@ -187,6 +187,23 @@
     padding: 10px 15px;
     transition: 2s all ease;
   }
+
+  .edu-box{
+    margin: 10;
+  }
+
+  .edu-box p{
+    width: 250px;
+  }
+
+  .footer{
+    width: 100vw;
+  }
+
+  .blog-box p{
+    font-size: 12px;
+    width: 350px;
+  }
 }
 
 /* FOR DEVICES WITH MORE THAN 450 PIXEL AND LESS THAN 785 PIXEL  */
@@ -374,6 +391,23 @@
     width: 200px;
     padding: 10px 10px;
     transition: 2s all ease;
+  }
+
+  .edu-box{
+    margin: 10;
+  }
+
+  .edu-box p{
+    width: 250px;
+  }
+
+  .footer{
+    width: 100vw;
+  }
+
+  .blog-box p{
+    font-size: 12px;
+    width: 350px;
   }
 }
 
@@ -588,5 +622,36 @@
     font-weight: bold;
     padding: 10px 10px;
     transition: .5s ease-in-out all;
+  }
+
+  .edu-box{
+    width: 200px;
+    margin: 10;
+  }
+
+  .edu-box p{
+    width: 200px;
+  }
+
+  .footer{
+    width: 100vw;
+  }
+
+  .blog-box p{
+    font-size: 12px;
+    width: 200px;
+  }
+
+  .blo img{
+    width: 240px;
+  }
+
+  .blog-box{
+    width: 200px;
+    height: 350px;
+  }
+
+  .footer h2{
+    font-size: 11px;
   }
 }
