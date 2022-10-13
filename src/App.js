@@ -48,17 +48,17 @@ const App = () => {
     {
       name: "/assets/image/history.png",
       id: "college",
-      link:"https://www.crypifo.live"
+      link: "https://www.crypifo.live",
     },
     {
       name: "/assets/image/resume.png",
       id: "personal",
-      link:"https://www.crypifo.live"
+      link: "https://www.crypifo.live",
     },
     {
       name: "/assets/image/mail.png",
       id: "personal",
-      link:"https://www.crypifo.live"
+      link: "https://www.crypifo.live",
     },
   ];
 
@@ -82,7 +82,14 @@ const App = () => {
           <div></div>
           <div className="navbar-text">
             <Scrollspy
-              items={["home", "about", "skills", "portfolio"]}
+              items={[
+                "home",
+                "about",
+                "skills",
+                "portfolio",
+                "education",
+                "blog",
+              ]}
               currentClassName="active"
             >
               <li>
@@ -98,10 +105,10 @@ const App = () => {
                 <a href="#portfolio">PORTFOLIO</a>
               </li>
               <li>
-                <a href="#skills">EDUCATION</a>
+                <a href="#education">EDUCATION</a>
               </li>
               <li>
-                <a href="#skills">BLOG</a>
+                <a href="#blog">BLOG</a>
               </li>
             </Scrollspy>
           </div>
@@ -158,22 +165,6 @@ const App = () => {
                 alt="logo"
                 className="responsive-logo"
               />
-              {/* <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="40"
-                height="40"
-                fill="currentColor"
-                viewBox="0 0 16 16"
-                className={"bi bi-list hamBurger"}
-                onClick={() => {
-                  setNavBar(!navBar);
-                }}
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"
-                />
-              </svg> */}
               <div
                 className={navBar === true ? "toggle" : "hamburger"}
                 onClick={() => {
@@ -269,7 +260,9 @@ const App = () => {
                     <tr>
                       <td>Website : </td>
                       <td>
-                        <a href="#HI">http://vansham.me/portfolio</a>
+                        <a href="https://www.vansham.me/">
+                          https://www.vansham.me/
+                        </a>
                       </td>
                     </tr>
                   </tbody>
@@ -358,37 +351,118 @@ const App = () => {
               >
                 Personal
               </button>
-            </div>  
+            </div>
             <div>
               <div className="port-img">
-                  {prot === "all"
-                    ? arr.map((item,index) => 
-                    <div key={index}>
-                      <a href={item.link}>
-                      <img
-                          src={item.name}
-                          alt="Vansham Aggarwal"
-                          className="portfolio-image"
-                      />
-                      </a>
-                    </div>
-                    )
-                    : arr
-                        .filter((it) => it.id === prot)
-                        .map((item,index) => <div key={index}>
+                {prot === "all"
+                  ? arr.map((item, index) => (
+                      <div key={index}>
                         <a href={item.link}>
-                        <img
-                          src={item.name}
-                          alt="Vansham Aggarwal"
-                          className="portfolio-image"
-                        />
+                          <img
+                            src={item.name}
+                            alt="Vansham Aggarwal"
+                            className="portfolio-image"
+                          />
                         </a>
-                      </div>)}
-                </div>
+                      </div>
+                    ))
+                  : arr
+                      .filter((it) => it.id === prot)
+                      .map((item, index) => (
+                        <div key={index}>
+                          <a href={item.link}>
+                            <img
+                              src={item.name}
+                              alt="Vansham Aggarwal"
+                              className="portfolio-image"
+                            />
+                          </a>
+                        </div>
+                      ))}
+              </div>
             </div>
           </div>
 
           {/* END OF PORTFOLIO SECTION  */}
+
+          {/* START OF EDUCATION SECTION  */}
+          <div className="skill" id="education">
+            <h1>Education</h1>
+            <p>
+              Education is the process of facilitating learning, or the
+              acquisition of knowledge, skills, values, morals, beliefs, habits,
+              and personal development.
+            </p>
+
+            <div className="edu">
+              <div className="edu-box">
+                <h1>The Oxford English School</h1>
+                <h3>2008 - 2018</h3>
+                <p>
+                  I have studied in The Oxford English School from 1st to 10th.
+                  It is situated in Bangalore. It is special for sports and
+                  studies.
+                </p>
+              </div>
+              <div className="edu-box">
+                <h1>Jain University</h1>
+                <h3>2019 - 2021</h3>
+                <p>
+                  I have studied in Jain University for 11th and 12th. It is
+                  situated in Bangalore. It is special for commerce studies and
+                  also for cricket.
+                </p>
+              </div>
+              <div className="edu-box">
+                <h1>Chitkara University</h1>
+                <h3>2021 - 2024</h3>
+                <p>
+                  I am studying in the Chitkara University for pre-Graduation.
+                  It is situated in Punjab. It is special for all the subjects
+                  which have good facilites with them.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* END OF EDUCATION SECTION  */}
+
+          {/* START OF BLOG SECTION  */}
+          <div className="portfolio" id="blog">
+            <h1>Blog</h1>
+            <p>
+              A blog is a discussion or informational website published on the
+              World Wide Web consisting of discrete, often informal diary-style
+              text entries (posts).
+            </p>
+
+            <div className="blo">
+              <img src="assets/image/blog.jpeg" />
+              <div className="blog-box">
+                <h3>Font-Size</h3>
+                <h1>
+                  How To Make a Responsive Web Page with Change in One Line?{" "}
+                </h1>
+                <p>
+                  The best one can get with change in web page is that to make
+                  the page responsive we need to take care of the font-size
+                  type.
+                </p>
+                <h5>Read More</h5>
+              </div>
+            </div>
+          </div>
+
+          {/* END OF BLOG SECTION  */}
+          {/* START OF FOOTER  */}
+
+          <div className="footer">
+            <div>
+              <h2>&copy; 2022 All Rights Reserved By <a>Vansham Aggarwal</a></h2>
+            </div>
+          </div>
+
+          {/* END OF FOOTER  */}
         </div>
       </div>
     </div>

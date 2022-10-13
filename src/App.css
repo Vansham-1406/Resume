@@ -479,3 +479,126 @@ font-weight: 100px;
 }
 
 /* PORTFOLIO SECTION END  */
+
+/* EDUCATION SECTION START  */
+
+.edu{
+  display: flex;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.edu-box{
+  width: 250px;
+  background-color: #2A2F48;
+  margin:30px 20px;
+  padding: 25px;
+  letter-spacing: 2px;
+}
+
+.edu-box h1{
+  font-size: 20px;
+  font-family: sans-serif;
+  text-align: left;
+  line-height: 30px;
+}
+
+.edu-box h3{
+  color: #27e278;
+  font-size: 15px;
+  margin-top: 20px;
+  font-weight: 400;
+  border-bottom: 1.5px solid #41465C;
+  padding-bottom: 20px;
+}
+
+.edu-box p{
+  text-align: justify;
+  width: 250px;
+  font-size: 13px;
+}
+
+
+
+/* EDUCATION SECTION END  */
+
+
+/* BLOG SECTION START  */
+
+.blo{
+  display: flex;
+  flex-direction: column;
+  margin-top: 50px;
+}
+
+.blo img:hover{
+  cursor: pointer;
+}
+
+.blog-box{
+  margin: 0;
+  padding: 20px;
+  height: 250px;
+  width: 350px;
+  background-color: #2A3048;
+}
+
+.blog-box h3{
+  color: #27e278;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.blog-box h1{
+  font-size: 18px;
+  text-align: left;
+  margin-top: 30px;
+  line-height: 30px;
+}
+
+.blog-box p{
+  font-size: 12px;
+  width: 350px;
+}
+
+.blog-box h5{
+  color: #27e278;
+  padding-top: 20px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.blog-box h5,h3,h1:hover{
+  cursor: pointer;
+}
+
+.blog-box h1:hover{
+  color: #27e278;
+  transition: .7s all ease-in-out;
+}
+
+
+/* BLOG SECTION END  */
+
+
+/* FOOTER START  */
+
+.footer{
+  width: 80vw;
+  background-color: white;
+  height:75px;
+}
+
+.footer h2{
+  font-size: 15px;
+  text-align: center;
+  padding-top: 25px;
+  color: gray;
+  font-weight: 300;
+}
+
+.footer h2 a{
+  color: #27e278;
+  cursor: pointer;
+}
+/* FOOTER END  */
