@@ -55,7 +55,7 @@ const App = () => {
 
     setTimeout(() => {
       setLoading(false);
-    }, 6000);
+    }, 4000);
   }, []);
 
   const arr = [
