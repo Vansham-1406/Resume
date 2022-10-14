@@ -24,7 +24,7 @@ import Scrollspy from "react-scrollspy";
 
 // Preloader
 
-import { RingLoader} from "react-spinners/RingLoader";
+import { RingLoader} from "react-spinners";
 
 const App = () => {
   // TYPE SCRIPT
@@ -55,7 +55,7 @@ const App = () => {
 
     setTimeout(() => {
       setLoading(false);
-    }, 4000);
+    }, 6000);
   }, []);
 
   const arr = [
@@ -91,7 +91,6 @@ const App = () => {
             size={150}
             aria-label="Loading Spinner"
             data-testid="loader"
-            className="load"
           />
         </div>
       ) : (
