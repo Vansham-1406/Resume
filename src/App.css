@@ -614,3 +614,30 @@ font-weight: 100px;
   cursor: pointer;
 }
 /* FOOTER END  */
+
+.top{
+  /* color: white; */
+  position: fixed;
+  bottom: 7%;
+  right: 3%;
+  z-index: 100;
+}
+
+.top button{
+  background-color: rgba(128, 128, 128, 0.447);
+  height: 45px;
+  width: 40px;
+  box-shadow: 1px 1px black;
+  border: none;
+}
+
+.top button:hover{
+  background-color: #27e278a8;
+  cursor: pointer;
+  transition: .9s all ease;
+}
+
+.top button .arrow{
+  color: white;
+  font-size: 20px;
+}

@@ -14,6 +14,7 @@ import {
   faEnvelope,
   faHouse,
   faCode,
+  faArrowUp
 } from "@fortawesome/free-solid-svg-icons";
 
 // TYPE SCRIPT
@@ -34,6 +35,7 @@ const App = () => {
   const [navBar, setNavBar] = useState(false);
   const [nav, setNav] = useState();
   const [loading, setLoading] = useState(false);
+  const [top, setTop] = useState(false)
 
   // CHANGE BACKGROUND COLOR ON SCROLL
 
@@ -76,6 +78,19 @@ const App = () => {
     },
   ];
 
+  window.addEventListener("scroll",()=>
+  {
+    if(window.scrollY>250)
+    {
+      setTop(true)
+    }
+    else
+    {
+      setTop(false)
+    }
+  } )
+      
+  console.log('top', top)
   useEffect(() => {
     setProt("all");
   }, []);
@@ -179,6 +194,12 @@ const App = () => {
 
           {/* START OF HOME SECTION  */}
           <div className="home-banner">
+          {
+            top &&
+            <div className="top">
+                  <a href="#home"><button><FontAwesomeIcon icon={faArrowUp} className="arrow"/></button></a>
+            </div>
+          }
             <div className="home" id="home">
               {/* START OF NAVBAR FOR SMALL DEVICE  */}
               <div
