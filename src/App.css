@@ -13,6 +13,17 @@ html{
   flex-wrap: wrap;
 }
 
+/* PRELOADER  */
+
+.loader{
+  background-color: #121527;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 /* NAVBAR START  */
 
 .navbar{
