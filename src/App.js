@@ -14,7 +14,7 @@ import {
   faEnvelope,
   faHouse,
   faCode,
-  faArrowUp
+  faArrowUp,
 } from "@fortawesome/free-solid-svg-icons";
 
 // TYPE SCRIPT
@@ -23,9 +23,6 @@ import Typed from "react-typed";
 // Nav bar scrollspy
 import Scrollspy from "react-scrollspy";
 
-// Preloader
-
-import { RingLoader} from "react-spinners";
 
 const App = () => {
   // TYPE SCRIPT
@@ -35,7 +32,7 @@ const App = () => {
   const [navBar, setNavBar] = useState(false);
   const [nav, setNav] = useState();
   const [loading, setLoading] = useState(false);
-  const [top, setTop] = useState(false)
+  const [top, setTop] = useState(false);
 
   // CHANGE BACKGROUND COLOR ON SCROLL
 
@@ -57,7 +54,7 @@ const App = () => {
 
     setTimeout(() => {
       setLoading(false);
-    }, 4000);
+    }, 5000);
   }, []);
 
   const arr = [
@@ -78,19 +75,15 @@ const App = () => {
     },
   ];
 
-  window.addEventListener("scroll",()=>
-  {
-    if(window.scrollY>250)
-    {
-      setTop(true)
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 250) {
+      setTop(true);
+    } else {
+      setTop(false);
     }
-    else
-    {
-      setTop(false)
-    }
-  } )
-      
-  console.log('top', top)
+  });
+
+  console.log("top", top);
   useEffect(() => {
     setProt("all");
   }, []);
@@ -100,13 +93,49 @@ const App = () => {
     <div>
       {loading ? (
         <div className="loader">
-          <RingLoader
-            color={'#28E278'}
-            loading={loading}
-            size={150}
-            aria-label="Loading Spinner"
-            data-testid="loader"
-          />
+          <svg
+            id="logo"
+            height="70"
+            viewBox="0 0 618 70"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M69.216 1.60801L45.312 69H24.768L0.864014 1.60801H18.336L35.04 52.488L51.84 1.60801H69.216Z"
+              stroke="white"
+              stroke-width="5"
+            />
+            <path
+              d="M138.373 57.096H113.221L109.189 69H92.0048L116.389 1.60801H135.397L159.781 69H142.405L138.373 57.096ZM134.149 44.424L125.797 19.752L117.541 44.424H134.149Z"
+              stroke="white"
+              stroke-width="5"
+            />
+            <path
+              d="M247.834 69H231.418L203.962 27.432V69H187.546V1.60801H203.962L231.418 43.368V1.60801H247.834V69Z"
+              stroke="white"
+              stroke-width="5"
+            />
+            <path
+              d="M304.461 69.672C299.533 69.672 295.117 68.872 291.213 67.272C287.309 65.672 284.173 63.304 281.805 60.168C279.501 57.032 278.285 53.256 278.157 48.84H295.629C295.885 51.336 296.749 53.256 298.221 54.6C299.693 55.88 301.613 56.52 303.981 56.52C306.413 56.52 308.333 55.976 309.741 54.888C311.149 53.736 311.853 52.168 311.853 50.184C311.853 48.52 311.277 47.144 310.125 46.056C309.037 44.968 307.661 44.072 305.997 43.368C304.397 42.664 302.093 41.864 299.085 40.968C294.733 39.624 291.181 38.28 288.429 36.936C285.677 35.592 283.309 33.608 281.325 30.984C279.341 28.36 278.349 24.936 278.349 20.712C278.349 14.44 280.621 9.54401 285.165 6.02401C289.709 2.44001 295.629 0.64801 302.925 0.64801C310.349 0.64801 316.333 2.44001 320.877 6.02401C325.421 9.54401 327.853 14.472 328.173 20.808H310.413C310.285 18.632 309.485 16.936 308.013 15.72C306.541 14.44 304.653 13.8 302.349 13.8C300.365 13.8 298.765 14.344 297.549 15.432C296.333 16.456 295.725 17.96 295.725 19.944C295.725 22.12 296.749 23.816 298.797 25.032C300.845 26.248 304.045 27.56 308.397 28.968C312.749 30.44 316.269 31.848 318.957 33.192C321.709 34.536 324.077 36.488 326.061 39.048C328.045 41.608 329.037 44.904 329.037 48.936C329.037 52.776 328.045 56.264 326.061 59.4C324.141 62.536 321.325 65.032 317.613 66.888C313.901 68.744 309.517 69.672 304.461 69.672Z"
+              stroke="white"
+              stroke-width="5"
+            />
+            <path
+              d="M417.851 1.60801V69H401.435V41.256H375.899V69H359.483V1.60801H375.899V28.008H401.435V1.60801H417.851Z"
+              stroke="white"
+              stroke-width="5"
+            />
+            <path
+              d="M491.998 57.096H466.846L462.814 69H445.63L470.014 1.60801H489.022L513.406 69H496.03L491.998 57.096ZM487.774 44.424L479.422 19.752L471.166 44.424H487.774Z"
+              stroke="white"
+              stroke-width="5"
+            />
+            <path
+              d="M617.491 1.60801V69H601.075V28.584L586.003 69H572.755L557.587 28.488V69H541.171V1.60801H560.563L579.475 48.264L598.195 1.60801H617.491Z"
+              stroke="white"
+              stroke-width="5"
+            />
+          </svg>
         </div>
       ) : (
         <div className="index">
@@ -194,12 +223,15 @@ const App = () => {
 
           {/* START OF HOME SECTION  */}
           <div className="home-banner">
-          {
-            top &&
-            <div className="top">
-                  <a href="#home"><button><FontAwesomeIcon icon={faArrowUp} className="arrow"/></button></a>
-            </div>
-          }
+            {top && (
+              <div className="top">
+                <a href="#home">
+                  <button>
+                    <FontAwesomeIcon icon={faArrowUp} className="arrow" />
+                  </button>
+                </a>
+              </div>
+            )}
             <div className="home" id="home">
               {/* START OF NAVBAR FOR SMALL DEVICE  */}
               <div
@@ -488,7 +520,7 @@ const App = () => {
               </p>
 
               <div className="blo">
-                <img src="assets/image/blog.jpeg" alt="Blog Page"/>
+                <img src="assets/image/blog.jpeg" alt="Blog Page" />
                 <div className="blog-box">
                   <h3>Font-Size</h3>
                   <h1>
@@ -510,7 +542,8 @@ const App = () => {
             <div className="footer">
               <div>
                 <h2>
-                  &copy; 2022 All Rights Reserved By <a href="https://www.vansham.me">Vansham Aggarwal</a>
+                  &copy; 2022 All Rights Reserved By{" "}
+                  <a href="https://www.vansham.me">Vansham Aggarwal</a>
                 </h2>
               </div>
             </div>
