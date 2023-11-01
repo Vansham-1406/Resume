@@ -356,8 +356,8 @@ const App = () => {
                       <tr>
                         <td>Website : </td>
                         <td>
-                          <a href="https://www.vansham.me/">
-                            https://www.vansham.me/
+                          <a href="https://vansham.online">
+                            https://vansham.online
                           </a>
                         </td>
                       </tr>
@@ -502,7 +502,7 @@ const App = () => {
               <div className="edu">
                 <div className="edu-box">
                   <h1>The Oxford English School</h1>
-                  <h3>2008 - 2018</h3>
+                  <h3>2009 - 2019</h3>
                   <p>
                     I have studied in The Oxford English School from 1st to
                     10th. It is situated in Bangalore. It is special for sports
@@ -565,7 +565,7 @@ const App = () => {
               <div>
                 <h2>
                   &copy; 2022 All Rights Reserved By{" "}
-                  <a href="https://www.vansham.me">Vansham Aggarwal</a>
+                  <a href="https://vansham.online">Vansham Aggarwal</a>
                 </h2>
               </div>
             </div>
