@@ -23,7 +23,6 @@ import Typed from "react-typed";
 // Nav bar scrollspy
 import Scrollspy from "react-scrollspy";
 
-
 const App = () => {
   // TYPE SCRIPT
   const textLines = ["Web Developer", "Programmer"];
@@ -59,19 +58,29 @@ const App = () => {
 
   const arr = [
     {
-      name: "/assets/image/history.png",
+      name: "/assets/image/restaurant.png",
+      id: "personal",
+      link: "https://geritch-theta.vercel.app/",
+    },
+    {
+      name: "/assets/image/mailiefy.png",
+      id: "personal",
+      link: "https://github.com/Vansham-1406/mail_server",
+    },
+    {
+      name: "/assets/image/QueryOverflow.png",
       id: "college",
-      link: "https://www.crypifo.live",
+      link: "https://github.com/Vansham-1406/QueryOverflow",
     },
     {
-      name: "/assets/image/resume.png",
-      id: "personal",
-      link: "https://www.crypifo.live",
+      name: "/assets/image/crypifo.png",
+      id: "college",
+      link: "https://crypifo.vercel.app/",
     },
     {
-      name: "/assets/image/mail.png",
-      id: "personal",
-      link: "https://www.crypifo.live",
+      name: "/assets/image/openai.png",
+      id: "college",
+      link: "https://openai-phi-eosin.vercel.app/",
     },
   ];
 
@@ -196,7 +205,7 @@ const App = () => {
                 <li>
                   <FontAwesomeIcon icon={faEnvelope} className="navbar-font" />
                   <a href="mailto:vanshamaggarwal6@gmail.com">
-                    vanshamaggarwal
+                    vanshamaggarwal6
                   </a>
                 </li>
                 <li>
@@ -206,17 +215,18 @@ const App = () => {
                   <a href="#HI">44, Gobind Nagar, Ambala Cantt</a>
                 </li>
               </ul>
-
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                className="bi bi-linkedin linkedin animate__swing animate__delay-2s"
-                viewBox="0 0 16 16"
-              >
-                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
-              </svg>
+              <a href="https://www.linkedin.com/in/vansham-aggarwal-a0223a22b/">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="30"
+                  height="30"
+                  fill="currentColor"
+                  className="bi bi-linkedin linkedin"
+                  viewBox="0 0 16 16"
+                >
+                  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
+                </svg>
+              </a>
             </div>
           </div>
           {/* END OF NAVBAR  */}
@@ -277,7 +287,9 @@ const App = () => {
                   I'm a web designer and developer based in India. I love to
                   code from scratch and bring ideas to life.
                 </p>
-                <button>Download CV</button>
+                <a href="/assets/image/vanshamaggarwal6@gmail.com.pdf">
+                  <button>Download CV</button>
+                </a>
               </div>
 
               <div>
@@ -304,8 +316,10 @@ const App = () => {
                 <div className="about-text">
                   <h1>About Me</h1>
                   <p className="about-para1">
-                    Hello guys, I am Vansham Aggarwal. I have been fond of
-                    making websites since my childhood.
+                    I am Vansham Aggarwal, a seasoned web developer with a
+                    lifelong passion for creating captivating online
+                    experiences. I firmly believe that a website's true value is
+                    unlocked when it resonates with its audience.
                   </p>
 
                   <p className="about-para2">
@@ -369,26 +383,34 @@ const App = () => {
                   <FontAwesomeIcon icon={faCode} className="skill-font" />
                   <h1>Front-End Developer</h1>
                   <p>
-                    I use HTML, CSS, and JavaScript and some powerful frameworks
-                    to code the website and web app designs created by web
-                    designers.
+                    As a Front-End Developer, I specialize in creating
+                    captivating user interfaces and interactive web
+                    applications. My skills encompass HTML, CSS, and Bootstrap,
+                    enabling me to design visually appealing and engaging
+                    experiences.
                   </p>
                 </div>
                 <div className="box1">
                   <FontAwesomeIcon icon={faCode} className="skill-font" />
                   <h1>Back-End Developer</h1>
                   <p>
-                    I use PHP, MYSQL as by backend database and some powerful
-                    framework like ajax to keep the data safe.
+                    In my role as a Back-End Developer, I am dedicated to
+                    building robust and efficient web applications using the
+                    MERN stack and GraphQL. My expertise lies in developing
+                    server-side functionality within the MERN stack (MongoDB,
+                    Express, React, Node.js), providing users with a responsive
+                    and data-rich experience.
                   </p>
                 </div>
                 <div className="box1">
                   <FontAwesomeIcon icon={faCode} className="skill-font" />
                   <h1>Programmer</h1>
                   <p>
-                    I use C, C++, C# language and I am learning unity for making
-                    games in 2D and 3D, I am using C++ for data structure and
-                    algorithm.
+                    As a versatile Programmer, I bring my expertise in C++ to
+                    the table, allowing for the creation of diverse software
+                    applications. My skill set covers problem-solving and
+                    algorithmic proficiency, with a particular focus on C++ for
+                    data structure implementation.
                   </p>
                 </div>
               </div>
