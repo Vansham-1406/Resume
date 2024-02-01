@@ -57,11 +57,11 @@ const App = () => {
   }, []);
 
   const arr = [
-    {
-      name: "/assets/image/restaurant.png",
-      id: "personal",
-      link: "https://geritch-theta.vercel.app/",
-    },
+    // {
+    //   name: "/assets/image/restaurant.png",
+    //   id: "personal",
+    //   link: "https://geritch-theta.vercel.app/",
+    // },
     {
       name: "/assets/image/mailiefy.png",
       id: "personal",
@@ -72,11 +72,11 @@ const App = () => {
       id: "college",
       link: "https://github.com/Vansham-1406/QueryOverflow",
     },
-    {
-      name: "/assets/image/crypifo.png",
-      id: "college",
-      link: "https://crypifo.vercel.app/",
-    },
+    // {
+    //   name: "/assets/image/crypifo.png",
+    //   id: "college",
+    //   link: "https://crypifo.vercel.app/",
+    // },
     {
       name: "/assets/image/openai.png",
       id: "college",
