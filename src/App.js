@@ -1,581 +1,677 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from 'react';
+import './App.css';
+import HeroVisual from './components/HeroVisual';
 
-// FOR CSS
-import "./App.css";
-import "./responsive.css";
+// Content lives up here so it's easy to edit without digging through JSX.
 
-// FOR ANIMATED CSS
-import "animate.css";
+const tickerItems = [
+  'Java 17', 'Spring Boot', 'React 19', 'TypeScript', 'PostgreSQL',
+  'Redis', 'REST APIs', 'GraphQL', 'Docker', 'Jenkins', 'Prometheus',
+  'Grafana',
+];
 
-// FOR FONT AWESOME
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faMobileButton,
-  faEnvelope,
-  faHouse,
-  faCode,
-  faArrowUp,
-} from "@fortawesome/free-solid-svg-icons";
+const services = [
+  {
+    no: 'a.',
+    title: 'Spring Boot REST APIs',
+    body: 'CRUD endpoints with JWT or OAuth2 auth, validation, sensible error handling, JPA/Hibernate over PostgreSQL or MySQL, and Swagger docs your frontend team will thank you for.',
+  },
+  {
+    no: 'b.',
+    title: 'React dashboards & features',
+    body: 'Admin screens, data tables, charts and forms wired to your existing API — or a new one I build alongside. TypeScript, Redux where it earns its place, no component-library soup.',
+  },
+  {
+    no: 'c.',
+    title: 'Bug fixes & integrations',
+    body: "The stuck ticket: a failing integration, a slow query, an export that dies on large files, Redis caching that isn't caching. I reproduce it first, then fix it with a test.",
+  },
+  {
+    no: 'd.',
+    title: 'Small MVPs & internal tools',
+    body: 'Login, a handful of screens, a database, deployed. The kind of tool a team uses every day and nobody had time to build properly.',
+  },
+];
 
-// TYPE SCRIPT
-import Typed from "react-typed";
+const projects = [
+  {
+    index: '01',
+    featured: true,
+    badge: 'Internal tool · Nokia',
+    title: 'WS Platform Inventory',
+    body: "A VM-inventory application I designed and built solo for Nokia's bench infrastructure. Five REST controllers over JPA/Hibernate, scheduled SSH polling of machines, an audit trail for every change, Chart.js dashboards and CSV export — behind Azure SSO. It's an internal tool, so there's no public demo; happy to walk through the architecture on a call.",
+    tags: ['Spring Boot 3', 'React 19', 'Vite', 'PostgreSQL', 'Azure SSO / MSAL'],
+    links: [],
+  },
+  {
+    index: '02',
+    title: 'QueryOverflow',
+    body: 'A Q&A platform in the Stack Overflow mould: ask and answer with tagging, search, user profiles and real-time updates. GraphQL API with Apollo on the client, JWT auth, Redux for state.',
+    tags: ['React', 'Node / Express', 'GraphQL', 'MongoDB', 'Redux', 'JWT'],
+    links: [
+      { label: 'GitHub ↗', href: 'https://github.com/Vansham-1406/QueryOverflow' },
+    ],
+  },
+  {
+    index: '03',
+    title: 'Mailiefy',
+    body: 'An intra-organisation email platform — compose, send and receive mail inside a company domain, with JWT/bcrypt authentication and Nodemailer doing the delivery.',
+    tags: ['React', 'Node / Express', 'MongoDB', 'JWT', 'Nodemailer'],
+    links: [
+      { label: 'Live ↗', href: 'https://mailiefy.vercel.app' },
+      { label: 'GitHub ↗', href: 'https://github.com/Vansham-1406/mail_server' },
+    ],
+  },
+  {
+    index: '04',
+    title: 'Healthcare Appointment System',
+    body: 'A Flutter app for booking doctor appointments — browse doctors, pick a slot, manage bookings. Built to learn mobile properly rather than wrap a website in a WebView.',
+    tags: ['Flutter', 'Dart'],
+    links: [
+      { label: 'GitHub ↗', href: 'https://github.com/Vansham-1406/HEALTHCARE' },
+    ],
+  },
+];
 
-// Nav bar scrollspy
-import Scrollspy from "react-scrollspy";
+const skillGroups = [
+  { title: 'Languages', items: 'Java · JavaScript · TypeScript · Python · C++ · Dart' },
+  { title: 'Frontend', items: 'React 18/19 · Redux · Vite · Material-UI · Bootstrap · HTML/CSS · Flutter' },
+  { title: 'Backend', items: 'Spring Boot · Spring Security / OAuth2 · JPA/Hibernate · REST · GraphQL · Node/Express · Microservices' },
+  { title: 'Data', items: 'PostgreSQL · SQL · MongoDB · Redis / Jedis' },
+  { title: 'DevOps & observability', items: 'Docker · Jenkins CI/CD · NGINX · Maven · Prometheus · Grafana · Git, GitHub, GitLab · Vercel, Netlify' },
+  { title: 'Auth', items: 'JWT · Azure Entra ID / MSAL · bcrypt' },
+];
 
-const App = () => {
-  // TYPE SCRIPT
-  const textLines = ["Web Developer", "Programmer"];
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
+  { href: '#skills', label: 'Skills' },
+];
 
-  // USE STATES
-  const [navBar, setNavBar] = useState(false);
-  const [nav, setNav] = useState();
-  const [loading, setLoading] = useState(false);
-  const [top, setTop] = useState(false);
-
-  // CHANGE BACKGROUND COLOR ON SCROLL
-
-  const changeBackground = () => {
-    if (window.scrollY >= 90) {
-      setNav(true);
-    } else {
-      setNav(false);
-    }
-  };
-
-  useEffect(() => {
-    changeBackground();
-    window.addEventListener("scroll", changeBackground);
-  });
-
-  useEffect(() => {
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-    }, 5000);
-  }, []);
-
-  const arr = [
-    // {
-    //   name: "/assets/image/restaurant.png",
-    //   id: "personal",
-    //   link: "https://geritch-theta.vercel.app/",
-    // },
-    {
-      name: "/assets/image/mailiefy.png",
-      id: "personal",
-      link: "https://github.com/Vansham-1406/mail_server",
-    },
-    {
-      name: "/assets/image/QueryOverflow.png",
-      id: "college",
-      link: "https://github.com/Vansham-1406/QueryOverflow",
-    },
-    // {
-    //   name: "/assets/image/crypifo.png",
-    //   id: "college",
-    //   link: "https://crypifo.vercel.app/",
-    // },
-    {
-      name: "/assets/image/openai.png",
-      id: "college",
-      link: "https://openai-phi-eosin.vercel.app/",
-    },
-  ];
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 250) {
-      setTop(true);
-    } else {
-      setTop(false);
-    }
-  });
-
-  console.log("top", top);
-  useEffect(() => {
-    setProt("all");
-  }, []);
-
-  const [prot, setProt] = useState("all");
+function SectionHead({ no, id, children }) {
   return (
-    <div>
-      {loading ? (
-        <div className="loader">
-          <svg
-            id="logo"
-            height="70"
-            viewBox="0 0 618 70"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M69.216 1.60801L45.312 69H24.768L0.864014 1.60801H18.336L35.04 52.488L51.84 1.60801H69.216Z"
-              stroke="white"
-              stroke-width="5"
-            />
-            <path
-              d="M138.373 57.096H113.221L109.189 69H92.0048L116.389 1.60801H135.397L159.781 69H142.405L138.373 57.096ZM134.149 44.424L125.797 19.752L117.541 44.424H134.149Z"
-              stroke="white"
-              stroke-width="5"
-            />
-            <path
-              d="M247.834 69H231.418L203.962 27.432V69H187.546V1.60801H203.962L231.418 43.368V1.60801H247.834V69Z"
-              stroke="white"
-              stroke-width="5"
-            />
-            <path
-              d="M304.461 69.672C299.533 69.672 295.117 68.872 291.213 67.272C287.309 65.672 284.173 63.304 281.805 60.168C279.501 57.032 278.285 53.256 278.157 48.84H295.629C295.885 51.336 296.749 53.256 298.221 54.6C299.693 55.88 301.613 56.52 303.981 56.52C306.413 56.52 308.333 55.976 309.741 54.888C311.149 53.736 311.853 52.168 311.853 50.184C311.853 48.52 311.277 47.144 310.125 46.056C309.037 44.968 307.661 44.072 305.997 43.368C304.397 42.664 302.093 41.864 299.085 40.968C294.733 39.624 291.181 38.28 288.429 36.936C285.677 35.592 283.309 33.608 281.325 30.984C279.341 28.36 278.349 24.936 278.349 20.712C278.349 14.44 280.621 9.54401 285.165 6.02401C289.709 2.44001 295.629 0.64801 302.925 0.64801C310.349 0.64801 316.333 2.44001 320.877 6.02401C325.421 9.54401 327.853 14.472 328.173 20.808H310.413C310.285 18.632 309.485 16.936 308.013 15.72C306.541 14.44 304.653 13.8 302.349 13.8C300.365 13.8 298.765 14.344 297.549 15.432C296.333 16.456 295.725 17.96 295.725 19.944C295.725 22.12 296.749 23.816 298.797 25.032C300.845 26.248 304.045 27.56 308.397 28.968C312.749 30.44 316.269 31.848 318.957 33.192C321.709 34.536 324.077 36.488 326.061 39.048C328.045 41.608 329.037 44.904 329.037 48.936C329.037 52.776 328.045 56.264 326.061 59.4C324.141 62.536 321.325 65.032 317.613 66.888C313.901 68.744 309.517 69.672 304.461 69.672Z"
-              stroke="white"
-              stroke-width="5"
-            />
-            <path
-              d="M417.851 1.60801V69H401.435V41.256H375.899V69H359.483V1.60801H375.899V28.008H401.435V1.60801H417.851Z"
-              stroke="white"
-              stroke-width="5"
-            />
-            <path
-              d="M491.998 57.096H466.846L462.814 69H445.63L470.014 1.60801H489.022L513.406 69H496.03L491.998 57.096ZM487.774 44.424L479.422 19.752L471.166 44.424H487.774Z"
-              stroke="white"
-              stroke-width="5"
-            />
-            <path
-              d="M617.491 1.60801V69H601.075V28.584L586.003 69H572.755L557.587 28.488V69H541.171V1.60801H560.563L579.475 48.264L598.195 1.60801H617.491Z"
-              stroke="white"
-              stroke-width="5"
-            />
-          </svg>
-        </div>
-      ) : (
-        <div className="index">
-          {/* START OF NAVBAR  */}
-          <div className={navBar ? "navbar-expand" : "navbar"}>
-            <div className="navbar-image" id="HI">
-              <img
-                src="/assets/image/logo.png"
-                alt="logo"
-                className="navbar-logo"
-              />
-            </div>
-            <div></div>
-            <div className="navbar-text">
-              <Scrollspy
-                items={[
-                  "home",
-                  "about",
-                  "skills",
-                  "portfolio",
-                  "education",
-                  "blog",
-                ]}
-                currentClassName="active"
-              >
-                <li>
-                  <a href="#home">HOME</a>
-                </li>
-                <li>
-                  <a href="#about">ABOUT</a>
-                </li>
-                <li>
-                  <a href="#skills">SKILLS</a>
-                </li>
-                <li>
-                  <a href="#portfolio">PORTFOLIO</a>
-                </li>
-                <li>
-                  <a href="#education">EDUCATION</a>
-                </li>
-                <li>
-                  <a href="#blog">BLOG</a>
-                </li>
-              </Scrollspy>
-            </div>
+    <div className="section-head reveal">
+      <span className="section-no">{no}</span>
+      <h2 id={id}>{children}</h2>
+    </div>
+  );
+}
 
-            <div className="navbar-contact">
+function TagRow({ tags }) {
+  return (
+    <p className="tag-row">
+      {tags.map((tag) => (
+        <span key={tag}>{tag}</span>
+      ))}
+    </p>
+  );
+}
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const year = new Date().getFullYear();
+
+  // scroll reveals, counters, card tilt, active nav link
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reducedMotion) document.body.classList.add('reduced-motion');
+
+    const cleanups = [];
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('in'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              entry.target.style.transitionDelay =
+                `${Math.min(i * 70, 280)}ms`;
+              entry.target.classList.add('in');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+      cleanups.push(() => revealObserver.disconnect());
+    }
+
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      if (reducedMotion) {
+        el.textContent = target.toFixed(decimals);
+        return;
+      }
+      let start = null;
+      const duration = 1300;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const counters = document.querySelectorAll('.counter');
+    if ('IntersectionObserver' in window) {
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      counters.forEach((el) => counterObserver.observe(el));
+      cleanups.push(() => counterObserver.disconnect());
+    } else {
+      counters.forEach(animateCounter);
+    }
+
+    if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.project').forEach((card) => {
+        const onMove = (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform =
+            `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg)` +
+            ` rotateY(${(x * 4).toFixed(2)}deg) translateY(-3px)`;
+        };
+        const onLeave = () => {
+          card.style.transform = '';
+        };
+        card.addEventListener('pointermove', onMove);
+        card.addEventListener('pointerleave', onLeave);
+        cleanups.push(() => {
+          card.removeEventListener('pointermove', onMove);
+          card.removeEventListener('pointerleave', onLeave);
+        });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(`#${entry.target.id}`);
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -55% 0px' }
+      );
+      navLinks.forEach(({ href }) => {
+        const target = document.querySelector(href);
+        if (target) navObserver.observe(target);
+      });
+      const contact = document.querySelector('#contact');
+      if (contact) navObserver.observe(contact);
+      cleanups.push(() => navObserver.disconnect());
+    }
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+      document.body.classList.remove('reduced-motion');
+    };
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+
+      <header className="site-header" id="top">
+        <a
+          className="wordmark"
+          href="#top"
+          aria-label="Vansham Aggarwal, back to top"
+        >
+          VA<span className="wordmark-dot">.</span>
+        </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+        </button>
+        <nav
+          className={menuOpen ? 'site-nav open' : 'site-nav'}
+          id="site-nav"
+          aria-label="Sections"
+        >
+          {navLinks.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              className={activeSection === href ? 'active' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="nav-cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            Get in touch
+          </a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-heading">
+          <div className="hero-copy">
+            <p className="eyebrow reveal">
+              Bengaluru, India · Java full-stack developer
+            </p>
+            <h1 id="hero-heading" className="reveal">
+              I build the whole thing — <em>React</em> up front,{' '}
+              <em>Spring Boot</em> behind it, <em>PostgreSQL</em> underneath.
+            </h1>
+            <p className="hero-lede reveal">
+              I'm Vansham Aggarwal. For the past year and a half I've shipped
+              production software at Nokia and now at Optum — monitoring
+              pipelines, licence management, internal tools people actually
+              rely on. I take on a small number of freelance projects
+              alongside that: APIs, dashboards, and the unglamorous bug fixes
+              that unblock a release.
+            </p>
+            <div className="hero-actions reveal">
+              <a className="btn btn-solid" href="#work">
+                See selected work
+              </a>
+              <a className="btn btn-outline" href="#contact">
+                Start a project
+              </a>
+              {/* PDF lives in public/ — see README */}
+              <a
+                className="btn btn-text"
+                href="/Vansham_Aggarwal_Resume.pdf"
+                download
+              >
+                Résumé (PDF) ↓
+              </a>
+            </div>
+            <dl className="hero-stats reveal">
+              <div>
+                <dt>
+                  <span
+                    className="counter"
+                    data-target="1.5"
+                    data-decimals="1"
+                  >
+                    0
+                  </span>{' '}
+                  yrs
+                </dt>
+                <dd>professional experience</dd>
+              </div>
+              <div>
+                <dt>
+                  <span className="counter" data-target="9">
+                    0
+                  </span>
+                </dt>
+                <dd>microservice repos in one monitoring pipeline</dd>
+              </div>
+              <div>
+                <dt>
+                  <span className="counter" data-target="50">
+                    0
+                  </span>
+                  +
+                </dt>
+                <dd>API test cases automated in Jenkins</dd>
+              </div>
+            </dl>
+          </div>
+          <HeroVisual />
+        </section>
+
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker-track">
+            {[...tickerItems, ...tickerItems].map((item, i) => (
+              // duplicated list is what makes the loop seamless
+              // eslint-disable-next-line react/no-array-index-key
+              <span key={`${item}-${i}`}>{item}</span>
+            ))}
+          </div>
+        </div>
+
+        <section className="section" id="about" aria-labelledby="about-heading">
+          <SectionHead no="01" id="about-heading">
+            About
+          </SectionHead>
+          <div className="about-grid">
+            <div className="about-main reveal">
+              <p>
+                Most of my work sits where a frontend meets a backend that has
+                to be correct. At Nokia I built a Spark monitoring pipeline
+                across nine microservice repositories — a Spring Boot job
+                listener feeding Redis, a PromQL endpoint, and a custom
+                Grafana panel in React and TypeScript — so engineers could
+                see what their jobs were doing without digging through logs.
+              </p>
+              <p>
+                I like small, well-scoped problems with a clear definition of
+                done: an endpoint that needs auth and validation, a dashboard
+                that needs to load fast, an export that has to stream instead
+                of timing out. I write the tests, document the API, and tell
+                you early if a timeline is unrealistic.
+              </p>
+            </div>
+            <aside className="about-side reveal">
+              <h3>Currently</h3>
               <ul>
                 <li>
-                  {" "}
-                  <FontAwesomeIcon
-                    icon={faMobileButton}
-                    className="navbar-font"
-                  />
-                  <a href="tel:+918095210000">+91 8095210000</a>
+                  <strong>TDP at Optum</strong> — Java full-stack development.
                 </li>
-
                 <li>
-                  <FontAwesomeIcon icon={faEnvelope} className="navbar-font" />
-                  <a href="mailto:vanshamaggarwal6@gmail.com">
-                    vanshamaggarwal6
+                  <strong>MCA, VIT Vellore</strong> — in progress, 9.60/10.
+                </li>
+                <li>
+                  <strong>Freelance</strong> — open to select projects,
+                  roughly 10 hours a week.
+                </li>
+              </ul>
+              <h3>Elsewhere</h3>
+              <ul className="link-list">
+                <li>
+                  <a
+                    href="https://github.com/Vansham-1406"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub ↗
                   </a>
                 </li>
                 <li>
-                  <span className="navbar-font">
-                    <FontAwesomeIcon icon={faHouse} />
-                  </span>
-                  <a href="#HI">44, Gobind Nagar, Ambala Cantt</a>
+                  <a
+                    href="https://linkedin.com/in/vansham-aggarwal-a0223a22b"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:vanshamaggarwal6@gmail.com">
+                    vanshamaggarwal6@gmail.com
+                  </a>
                 </li>
               </ul>
-              <a href="https://www.linkedin.com/in/vansham-aggarwal-a0223a22b/">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="30"
-                  height="30"
-                  fill="currentColor"
-                  className="bi bi-linkedin linkedin"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
-                </svg>
-              </a>
-            </div>
+            </aside>
           </div>
-          {/* END OF NAVBAR  */}
+        </section>
 
-          {/* START OF HOME SECTION  */}
-          <div className="home-banner">
-            {top && (
-              <div className="top">
-                <a href="#home">
-                  <button>
-                    <FontAwesomeIcon icon={faArrowUp} className="arrow" />
-                  </button>
-                </a>
-              </div>
-            )}
-            <div className="home" id="home">
-              {/* START OF NAVBAR FOR SMALL DEVICE  */}
-              <div
+        <section
+          className="section"
+          id="services"
+          aria-labelledby="services-heading"
+        >
+          <SectionHead no="02" id="services-heading">
+            What I can build for you
+          </SectionHead>
+          <p className="section-intro reveal">
+            Fixed scope, agreed up front. If your project doesn't fit one of
+            these, ask anyway — worst case I'll point you to someone better
+            suited.
+          </p>
+          <div className="services-list">
+            {services.map((service) => (
+              <article className="service reveal" key={service.title}>
+                <span className="service-no">{service.no}</span>
+                <h3>{service.title}</h3>
+                <p>{service.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="section"
+          id="experience"
+          aria-labelledby="experience-heading"
+        >
+          <SectionHead no="03" id="experience-heading">
+            Experience
+          </SectionHead>
+
+          <article className="job reveal">
+            <div className="job-meta">
+              <p className="job-dates">Current</p>
+              <p className="job-place">Optum</p>
+            </div>
+            <div className="job-body">
+              <h3>Technology Development Program (TDP)</h3>
+              <p>Java full-stack development with React, Spring Boot and SQL.</p>
+              {/* TODO: add team, dates and a couple of concrete bullets */}
+            </div>
+          </article>
+
+          <article className="job reveal">
+            <div className="job-meta">
+              <p className="job-dates">Aug 2025 — May 2026</p>
+              <p className="job-place">
+                Nokia Solutions &amp; Networks, Bengaluru
+              </p>
+            </div>
+            <div className="job-body">
+              <h3>Software Engineering Intern</h3>
+              <ul>
+                <li>
+                  Built a Spark monitoring pipeline across{' '}
+                  <strong>9 microservice repositories</strong>: Spring Boot
+                  Spark JobListener, Redis records via Jedis with
+                  TTL/eviction, a PromQL REST controller, and a custom
+                  Grafana panel plugin in React + TypeScript.
+                </li>
+                <li>
+                  Streamed large Ingress CSV exports with Jackson straight to
+                  the HTTP response, with a React UI on top — no more
+                  timeouts on big downloads.
+                </li>
+                <li>
+                  Reworked the Licence Management module with near-complete
+                  ownership: React 19 UI, addons selector, a monthly-report
+                  cron job, and download/expiry tracking via JPA.
+                </li>
+                <li>
+                  Wrote 3 Python sanity scripts covering{' '}
+                  <strong>50+ API test cases</strong>, run in Jenkins
+                  pre-integration jobs.
+                </li>
+                <li>
+                  Fixed scheduler and user-management callback issues across
+                  two repositories; shipped login-page UX improvements.
+                </li>
+              </ul>
+              <TagRow
+                tags={[
+                  'Java 17', 'Spring Boot', 'React', 'TypeScript',
+                  'PostgreSQL', 'Redis', 'Prometheus', 'Grafana', 'Jenkins',
+                ]}
+              />
+            </div>
+          </article>
+        </section>
+
+        <section className="section" id="work" aria-labelledby="work-heading">
+          <SectionHead no="04" id="work-heading">
+            Selected work
+          </SectionHead>
+          <div className="projects">
+            {projects.map((project) => (
+              <article
+                key={project.title}
                 className={
-                  nav ? "navbar-phone navbar-background " : "navbar-phone"
+                  project.featured
+                    ? 'project project-featured reveal'
+                    : 'project reveal'
                 }
               >
-                {" "}
-                <img
-                  src="/assets/image/logo.png"
-                  alt="logo"
-                  className="responsive-logo"
-                />
-                <div
-                  className={navBar === true ? "toggle" : "hamburger"}
-                  onClick={() => {
-                    setNavBar(!navBar);
-                  }}
-                >
-                  <div className="line1"></div>
-                  <div className="line2"></div>
-                  <div className="line3"></div>
+                <div className="project-top">
+                  <span className="project-index">{project.index}</span>
+                  {project.badge ? (
+                    <span className="project-badge">{project.badge}</span>
+                  ) : (
+                    <span className="project-links">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.href}
+                          className="project-link"
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </span>
+                  )}
                 </div>
-              </div>
-              {/* END OF NAVBAR FOR SMALL DEVICE  */}
-
-              <div className="text">
-                <h1>Hello, I'm Vansham</h1>
-                <h5>
-                  I'm a{" "}
-                  <span className="text-color">
-                    <Typed
-                      strings={textLines}
-                      backSpeed={100}
-                      startDelay={2000}
-                      typeSpeed={200}
-                      loop={true}
-                      cursorChar={"_"}
-                    />
-                  </span>
-                </h5>
-                <p>
-                  I'm a web designer and developer based in India. I love to
-                  code from scratch and bring ideas to life.
-                </p>
-                <a href="/assets/image/vanshamaggarwal6@gmail.com.pdf">
-                  <button>Download CV</button>
-                </a>
-              </div>
-
-              <div>
-                <img
-                  src="/assets/image/vansham.png"
-                  alt="Vansham Aggarwal"
-                  className="home-image"
-                />
-              </div>
-            </div>
-
-            {/* END OF HOME SECTION  */}
-
-            {/* START OF ABOUT SECTION  */}
-
-            <div className="about" id="about">
-              <div className="about-section">
-                <img
-                  src="assets/image/vansham12.jpeg"
-                  alt="Vansham Aggarwal"
-                  className="about-image"
-                />
-
-                <div className="about-text">
-                  <h1>About Me</h1>
-                  <p className="about-para1">
-                    I am Vansham Aggarwal, a seasoned web developer with a
-                    lifelong passion for creating captivating online
-                    experiences. I firmly believe that a website's true value is
-                    unlocked when it resonates with its audience.
-                  </p>
-
-                  <p className="about-para2">
-                    "Websites without visitor is like a ship lost in a horizon".
-                    Your website must look good if you want to create a good
-                    impression in front of your visitor.
-                  </p>
-                  <h4>Basic Info</h4>
-
-                  <table className="about-table" cellSpacing="20px">
-                    <tbody>
-                      <tr>
-                        <td>Date of Birth : </td>
-                        <td>14 June 2003</td>
-                      </tr>
-                      <tr>
-                        <td>Phone no. : </td>
-                        <td>
-                          <a href="tel:+918095210000">+91 8095210000</a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Email : </td>
-                        <td>
-                          <a href="mailto:vanshamaggarwal6@gmail.com">
-                            vanshamaggarwal6@gmail.com
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Address : </td>
-                        <td>44, Gobind Nagar</td>
-                      </tr>
-                      <tr>
-                        <td>Website : </td>
-                        <td>
-                          <a href="https://vansham.online">
-                            https://vansham.online
-                          </a>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-
-            {/* END OF ABOUT SECTION  */}
-
-            {/* START OF SKILLS SECTION  */}
-
-            <div className="skill" id="skills">
-              <h1>Skills</h1>
-              <p>
-                Skills are the expertise or talent needed in order to do a job
-                or task. Job skills allow you to do a particular job and life
-                skills help you through everyday tasks.
-              </p>
-              <div className="box">
-                <div className="box1">
-                  <FontAwesomeIcon icon={faCode} className="skill-font" />
-                  <h1>Front-End Developer</h1>
-                  <p>
-                    As a Front-End Developer, I specialize in creating
-                    captivating user interfaces and interactive web
-                    applications. My skills encompass HTML, CSS, and Bootstrap,
-                    enabling me to design visually appealing and engaging
-                    experiences.
-                  </p>
-                </div>
-                <div className="box1">
-                  <FontAwesomeIcon icon={faCode} className="skill-font" />
-                  <h1>Back-End Developer</h1>
-                  <p>
-                    In my role as a Back-End Developer, I am dedicated to
-                    building robust and efficient web applications using the
-                    MERN stack and GraphQL. My expertise lies in developing
-                    server-side functionality within the MERN stack (MongoDB,
-                    Express, React, Node.js), providing users with a responsive
-                    and data-rich experience.
-                  </p>
-                </div>
-                <div className="box1">
-                  <FontAwesomeIcon icon={faCode} className="skill-font" />
-                  <h1>Programmer</h1>
-                  <p>
-                    As a versatile Programmer, I bring my expertise in C++ to
-                    the table, allowing for the creation of diverse software
-                    applications. My skill set covers problem-solving and
-                    algorithmic proficiency, with a particular focus on C++ for
-                    data structure implementation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* END OF SKILLS SECTION  */}
-
-            {/* START OF PORTFOLIO SECTION  */}
-
-            <div className="portfolio" id="portfolio">
-              <h1>Portfolio</h1>
-              <p>
-                Portfolio is certain to make you available and searchable for
-                new clients. It lets your potential employers find you the
-                moment they get round to using a search engine or looking
-                through candidates.
-              </p>
-              <div className="port-but">
-                <button
-                  value={"all"}
-                  onClick={(e) => {
-                    setProt("all");
-                  }}
-                  className={prot === "all" ? "act" : ""}
-                >
-                  All
-                </button>
-                <button
-                  value={"college"}
-                  onClick={(e) => {
-                    setProt("college");
-                  }}
-                  className={prot === "college" ? "act" : ""}
-                >
-                  College
-                </button>
-                <button
-                  value={"personal"}
-                  onClick={(e) => {
-                    setProt("personal");
-                  }}
-                  className={prot === "personal" ? "act" : ""}
-                >
-                  Personal
-                </button>
-              </div>
-              <div>
-                <div className="port-img">
-                  {prot === "all"
-                    ? arr.map((item, index) => (
-                        <div key={index}>
-                          <a href={item.link}>
-                            <img
-                              src={item.name}
-                              alt="Vansham Aggarwal"
-                              className="portfolio-image"
-                            />
-                          </a>
-                        </div>
-                      ))
-                    : arr
-                        .filter((it) => it.id === prot)
-                        .map((item, index) => (
-                          <div key={index}>
-                            <a href={item.link}>
-                              <img
-                                src={item.name}
-                                alt="Vansham Aggarwal"
-                                className="portfolio-image"
-                              />
-                            </a>
-                          </div>
-                        ))}
-                </div>
-              </div>
-            </div>
-
-            {/* END OF PORTFOLIO SECTION  */}
-
-            {/* START OF EDUCATION SECTION  */}
-            <div className="skill" id="education">
-              <h1>Education</h1>
-              <p>
-                Education is the process of facilitating learning, or the
-                acquisition of knowledge, skills, values, morals, beliefs,
-                habits, and personal development.
-              </p>
-
-              <div className="edu">
-                <div className="edu-box">
-                  <h1>The Oxford English School</h1>
-                  <h3>2009 - 2019</h3>
-                  <p>
-                    I have studied in The Oxford English School from 1st to
-                    10th. It is situated in Bangalore. It is special for sports
-                    and studies.
-                  </p>
-                </div>
-                <div className="edu-box">
-                  <h1>Jain University</h1>
-                  <h3>2019 - 2021</h3>
-                  <p>
-                    I have studied in Jain University for 11th and 12th. It is
-                    situated in Bangalore. It is special for commerce studies
-                    and also for cricket.
-                  </p>
-                </div>
-                <div className="edu-box">
-                  <h1>Chitkara University</h1>
-                  <h3>2021 - 2024</h3>
-                  <p>
-                    I am studying in the Chitkara University for pre-Graduation.
-                    It is situated in Punjab. It is special for all the subjects
-                    which have good facilites with them.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* END OF EDUCATION SECTION  */}
-
-            {/* START OF BLOG SECTION  */}
-            <div className="portfolio" id="blog">
-              <h1>Blog</h1>
-              <p>
-                A blog is a discussion or informational website published on the
-                World Wide Web consisting of discrete, often informal
-                diary-style text entries (posts).
-              </p>
-
-              <div className="blo">
-                <img src="assets/image/blog.jpeg" alt="Blog Page" />
-                <div className="blog-box">
-                  <h3>Font-Size</h3>
-                  <h1>
-                    How To Make a Responsive Web Page with Change in One Line?{" "}
-                  </h1>
-                  <p>
-                    The best one can get with change in web page is that to make
-                    the page responsive we need to take care of the font-size
-                    type.
-                  </p>
-                  <h5>Read More</h5>
-                </div>
-              </div>
-            </div>
-
-            {/* END OF BLOG SECTION  */}
-            {/* START OF FOOTER  */}
-
-            <div className="footer">
-              <div>
-                <h2>
-                  &copy; 2022 All Rights Reserved By{" "}
-                  <a href="https://vansham.online">Vansham Aggarwal</a>
-                </h2>
-              </div>
-            </div>
-
-            {/* END OF FOOTER  */}
+                <h3>{project.title}</h3>
+                <p>{project.body}</p>
+                <TagRow tags={project.tags} />
+              </article>
+            ))}
           </div>
-        </div>
-      )}
-    </div>
+        </section>
+
+        <section
+          className="section"
+          id="skills"
+          aria-labelledby="skills-heading"
+        >
+          <SectionHead no="05" id="skills-heading">
+            Skills
+          </SectionHead>
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <div className="skill-group reveal" key={group.title}>
+                <h3>{group.title}</h3>
+                <p>{group.items}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="section"
+          id="education"
+          aria-labelledby="education-heading"
+        >
+          <SectionHead no="06" id="education-heading">
+            Education &amp; recognition
+          </SectionHead>
+          <div className="edu-grid">
+            <div className="reveal">
+              <h3 className="edu-subhead">Education</h3>
+              <article className="edu-item">
+                <p className="edu-dates">2024 — present</p>
+                <h4>MCA, Vellore Institute of Technology</h4>
+                <p>9.60 / 10</p>
+              </article>
+              <article className="edu-item">
+                <p className="edu-dates">2021 — 2024</p>
+                <h4>BCA, Chitkara University</h4>
+                <p>9.84 / 10</p>
+              </article>
+            </div>
+            <div className="reveal">
+              <h3 className="edu-subhead">Recognition</h3>
+              <ul className="achievements">
+                <li>
+                  <strong>Gold Microsoft Learn Student Ambassador</strong>
+                </li>
+                <li>
+                  <strong>President, Computer Society of India</strong> —
+                  Chitkara University chapter
+                </li>
+                <li>
+                  <strong>First rank, web development competition</strong> —
+                  Innovation Odyssey
+                </li>
+                <li>
+                  Delivered a one-hour WordPress workshop at Chitkara
+                  University
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="section contact"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+          <SectionHead no="07" id="contact-heading">
+            Have something to build?
+          </SectionHead>
+          <div className="contact-body reveal">
+            <p>
+              Tell me what you're making, what stack it's on, and when it
+              needs to exist. I'll reply with whether I can do it, what it
+              would take, and a fixed price or a weekly rate — no obligation
+              either way.
+            </p>
+            <a
+              className="contact-email"
+              href="mailto:vanshamaggarwal6@gmail.com"
+            >
+              vanshamaggarwal6@gmail.com
+            </a>
+            <p className="contact-alt">
+              Prefer LinkedIn?{' '}
+              <a
+                href="https://linkedin.com/in/vansham-aggarwal-a0223a22b"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Message me there ↗
+              </a>{' '}
+              · Code samples on{' '}
+              <a
+                href="https://github.com/Vansham-1406"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <p>© {year} Vansham Aggarwal · Bengaluru, India</p>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </>
   );
-};
+}
 
 export default App;
