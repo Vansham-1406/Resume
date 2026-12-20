@@ -1,70 +1,46 @@
-# Getting Started with Create React App
+# Resume — Vansham Aggarwal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My portfolio site. React (Create React App), one page, deployed on Vercel
+at https://vanshamaggarwal.vercel.app/
 
-## Available Scripts
+Sections: about, services, experience, selected work, skills, education,
+contact. The hero has a small Three.js scene (wireframe icosahedron, orbit
+rings) that follows the cursor and pauses when it's off-screen.
 
-In the project directory, you can run:
+## Running it
 
-### `npm start`
+```bash
+npm install
+npm start      # dev server on localhost:3000
+npm run build  # production build into build/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Vercel picks up pushes to `main` and redeploys. Framework preset: Create
+React App, no extra config needed.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Where things live
 
-### `npm test`
+- `src/App.js` — all the content. Projects, services and skills are plain
+  arrays at the top of the file; edit those first.
+- `src/components/HeroVisual.js` — the Three.js hero.
+- `src/App.css` — all styling, including responsive rules.
+  (`src/responsive.css` is left over from the old version and is no longer
+  imported — safe to delete.)
+- `public/index.html` — title, meta tags, fonts.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## To update
 
-### `npm run build`
+- **Résumé PDF:** the hero links to `/Vansham_Aggarwal_Resume.pdf`. Drop the
+  current PDF into `public/` with exactly that name.
+- **Optum role:** the Experience section is deliberately brief. Add team,
+  dates and a couple of concrete bullets in `src/App.js` where the TODO
+  comment is.
+- **Old dependencies:** `animate.css`, `react-scrollspy`, `react-spinners`,
+  `react-typed`, `typed.js` and Font Awesome are from the previous version
+  and aren't used anymore. They're still in `package.json` so the lockfile
+  doesn't break; prune them with `npm uninstall` when convenient, then
+  commit the updated `package-lock.json`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Design: warm paper background, ink text, burnt orange accent, deep teal
+secondary. Fraunces for headlines, Archivo for body, JetBrains Mono for
+labels. No purple gradients, promise.
