@@ -177,6 +177,18 @@ a:focus-visible, button:focus-visible {
 .about-side ul { list-style: none; }
 .about-side li { margin-bottom: 12px; color: var(--ink-soft); }
 .about-side li strong { color: var(--ink); }
+.portrait { margin: 0 0 34px; transform: rotate(-1.2deg); }
+.portrait img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--ink); padding: 10px; background: #fffdf8;
+  box-shadow: 8px 8px 0 rgba(23, 94, 87, .18);
+}
+.portrait figcaption {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+  color: var(--ink-soft); margin-top: 12px; text-transform: uppercase;
+}
+.portrait-small { float: right; width: min(240px, 42vw); margin: 4px 0 24px 32px; transform: rotate(1.4deg); }
+@media (max-width: 640px) { .portrait-small { float: none; margin: 0 0 28px; } }
 .link-list a { font-weight: 600; text-decoration: none; }
 .link-list a:hover { text-decoration: underline; }
 

@@ -292,10 +292,9 @@ function App() {
             </h1>
             <p className="hero-lede reveal">
               I'm Vansham Aggarwal. For the past year and a half I've shipped
-              production software at Nokia and now at Optum — monitoring
-              pipelines, licence management, internal tools people actually
-              rely on. I take on a small number of freelance projects
-              alongside that: APIs, dashboards, and the unglamorous bug fixes
+              production software at Nokia — monitoring pipelines,
+              licence management, internal tools people actually rely on.
+              I take on a small number of freelance projects: APIs, dashboards, and the unglamorous bug fixes
               that unblock a release.
             </p>
             <div className="hero-actions reveal">
@@ -383,10 +382,21 @@ function App() {
               </p>
             </div>
             <aside className="about-side reveal">
+              <figure className="portrait">
+                <img
+                  src="/photos/vansham-1.jpg"
+                  alt="Vansham Aggarwal"
+                  width="900"
+                  height="1125"
+                  loading="lazy"
+                />
+                <figcaption>Vansham Aggarwal — Bengaluru</figcaption>
+              </figure>
               <h3>Currently</h3>
               <ul>
                 <li>
-                  <strong>TDP at Optum</strong> — Java full-stack development.
+                  <strong>Java full-stack developer</strong> — React, Spring
+                  Boot and SQL.
                 </li>
                 <li>
                   <strong>MCA, VIT Vellore</strong> — in progress, 9.60/10.
@@ -458,18 +468,6 @@ function App() {
           <SectionHead no="03" id="experience-heading">
             Experience
           </SectionHead>
-
-          <article className="job reveal">
-            <div className="job-meta">
-              <p className="job-dates">Current</p>
-              <p className="job-place">Optum</p>
-            </div>
-            <div className="job-body">
-              <h3>Technology Development Program (TDP)</h3>
-              <p>Java full-stack development with React, Spring Boot and SQL.</p>
-              {/* TODO: add team, dates and a couple of concrete bullets */}
-            </div>
-          </article>
 
           <article className="job reveal">
             <div className="job-meta">
@@ -632,6 +630,16 @@ function App() {
             Have something to build?
           </SectionHead>
           <div className="contact-body reveal">
+            <figure className="portrait portrait-small">
+              <img
+                src="/photos/vansham-2.jpg"
+                alt="Vansham Aggarwal"
+                width="900"
+                height="1124"
+                loading="lazy"
+              />
+              <figcaption>That's me — say hello</figcaption>
+            </figure>
             <p>
               Tell me what you're making, what stack it's on, and when it
               needs to exist. I'll reply with whether I can do it, what it
