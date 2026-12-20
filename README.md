@@ -32,9 +32,6 @@ React App, no extra config needed.
 
 - **Résumé PDF:** the hero links to `/Vansham_Aggarwal_Resume.pdf`. Drop the
   current PDF into `public/` with exactly that name.
-- **Optum role:** the Experience section is deliberately brief. Add team,
-  dates and a couple of concrete bullets in `src/App.js` where the TODO
-  comment is.
 - **Old dependencies:** `animate.css`, `react-scrollspy`, `react-spinners`,
   `react-typed`, `typed.js` and Font Awesome are from the previous version
   and aren't used anymore. They're still in `package.json` so the lockfile
