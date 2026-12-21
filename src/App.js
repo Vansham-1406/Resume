@@ -5,7 +5,7 @@ import HeroVisual from './components/HeroVisual';
 // Content lives up here so it's easy to edit without digging through JSX.
 
 const tickerItems = [
-  'Java 17', 'Spring Boot', 'React 19', 'TypeScript', 'PostgreSQL',
+  'Java 17', 'Spring Boot', 'MCP Servers', 'AI Tool Integration', 'React 19', 'TypeScript', 'PostgreSQL',
   'Redis', 'REST APIs', 'GraphQL', 'Docker', 'Jenkins', 'Prometheus',
   'Grafana',
 ];
@@ -13,21 +13,26 @@ const tickerItems = [
 const services = [
   {
     no: 'a.',
+    title: 'MCP servers for AI tools',
+    body: 'I built an enterprise MCP server from scratch in Java — tools over HTTP, secured with OAuth — so AI assistants like Claude can safely use real APIs and databases. I can build the same for your product: tool design, auth, validation, audit logging and deployment.',
+  },
+  {
+    no: 'b.',
     title: 'Spring Boot REST APIs',
     body: 'CRUD endpoints with JWT or OAuth2 auth, validation, sensible error handling, JPA/Hibernate over PostgreSQL or MySQL, and Swagger docs your frontend team will thank you for.',
   },
   {
-    no: 'b.',
+    no: 'c.',
     title: 'React dashboards & features',
     body: 'Admin screens, data tables, charts and forms wired to your existing API — or a new one I build alongside. TypeScript, Redux where it earns its place, no component-library soup.',
   },
   {
-    no: 'c.',
+    no: 'd.',
     title: 'Bug fixes & integrations',
     body: "The stuck ticket: a failing integration, a slow query, an export that dies on large files, Redis caching that isn't caching. I reproduce it first, then fix it with a test.",
   },
   {
-    no: 'd.',
+    no: 'e.',
     title: 'Small MVPs & internal tools',
     body: 'Login, a handful of screens, a database, deployed. The kind of tool a team uses every day and nobody had time to build properly.',
   },
@@ -37,6 +42,15 @@ const projects = [
   {
     index: '01',
     featured: true,
+    badge: 'Enterprise · MCP',
+    title: 'MCP Server for AI Assistants',
+    body: 'Designed and built from scratch in Java: a Model Context Protocol server exposing production tools to AI assistants over HTTP transport, secured with OAuth. Tool schemas, input validation and least-privilege access on every call. Internal enterprise system, so no public demo — happy to walk through the architecture on a call.',
+    tags: ['Java', 'MCP', 'HTTP Transport', 'OAuth', 'AI Integration'],
+    links: [],
+  },
+  {
+    index: '02',
+    featured: true,
     badge: 'Internal tool · Nokia',
     title: 'WS Platform Inventory',
     body: "A VM-inventory application I designed and built solo for Nokia's bench infrastructure. Five REST controllers over JPA/Hibernate, scheduled SSH polling of machines, an audit trail for every change, Chart.js dashboards and CSV export — behind Azure SSO. It's an internal tool, so there's no public demo; happy to walk through the architecture on a call.",
@@ -44,7 +58,7 @@ const projects = [
     links: [],
   },
   {
-    index: '02',
+    index: '03',
     title: 'QueryOverflow',
     body: 'A Q&A platform in the Stack Overflow mould: ask and answer with tagging, search, user profiles and real-time updates. GraphQL API with Apollo on the client, JWT auth, Redux for state.',
     tags: ['React', 'Node / Express', 'GraphQL', 'MongoDB', 'Redux', 'JWT'],
@@ -53,7 +67,7 @@ const projects = [
     ],
   },
   {
-    index: '03',
+    index: '04',
     title: 'Mailiefy',
     body: 'An intra-organisation email platform — compose, send and receive mail inside a company domain, with JWT/bcrypt authentication and Nodemailer doing the delivery.',
     tags: ['React', 'Node / Express', 'MongoDB', 'JWT', 'Nodemailer'],
@@ -63,7 +77,7 @@ const projects = [
     ],
   },
   {
-    index: '04',
+    index: '05',
     title: 'Healthcare Appointment System',
     body: 'A Flutter app for booking doctor appointments — browse doctors, pick a slot, manage bookings. Built to learn mobile properly rather than wrap a website in a WebView.',
     tags: ['Flutter', 'Dart'],
@@ -76,7 +90,7 @@ const projects = [
 const skillGroups = [
   { title: 'Languages', items: 'Java · JavaScript · TypeScript · Python · C++ · Dart' },
   { title: 'Frontend', items: 'React 18/19 · Redux · Vite · Material-UI · Bootstrap · HTML/CSS · Flutter' },
-  { title: 'Backend', items: 'Spring Boot · Spring Security / OAuth2 · JPA/Hibernate · REST · GraphQL · Node/Express · Microservices' },
+  { title: 'Backend', items: 'Spring Boot · MCP Servers · AI Integration · Spring Security / OAuth2 · JPA/Hibernate · REST · GraphQL · Node/Express · Microservices' },
   { title: 'Data', items: 'PostgreSQL · SQL · MongoDB · Redis / Jedis' },
   { title: 'DevOps & observability', items: 'Docker · Jenkins CI/CD · NGINX · Maven · Prometheus · Grafana · Git, GitHub, GitLab · Vercel, Netlify' },
   { title: 'Auth', items: 'JWT · Azure Entra ID / MSAL · bcrypt' },
@@ -508,7 +522,7 @@ function App() {
               </ul>
               <TagRow
                 tags={[
-                  'Java 17', 'Spring Boot', 'React', 'TypeScript',
+                  'Java 17', 'Spring Boot', 'MCP Servers', 'AI Tool Integration', 'React', 'TypeScript',
                   'PostgreSQL', 'Redis', 'Prometheus', 'Grafana', 'Jenkins',
                 ]}
               />
