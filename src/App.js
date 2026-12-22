@@ -549,9 +549,10 @@ function App() {
               >
                 <div className="project-top">
                   <span className="project-index">{project.index}</span>
-                  {project.badge ? (
+                  {project.badge && (
                     <span className="project-badge">{project.badge}</span>
-                  ) : (
+                  )}
+                  {project.links && (
                     <span className="project-links">
                       {project.links.map((link) => (
                         <a
