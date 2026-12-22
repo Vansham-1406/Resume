@@ -44,9 +44,12 @@ const projects = [
     featured: true,
     badge: 'Enterprise · MCP',
     title: 'MCP Server for AI Assistants',
-    body: 'Designed and built from scratch in Java: a Model Context Protocol server exposing production tools to AI assistants over HTTP transport, secured with OAuth. Tool schemas, input validation and least-privilege access on every call. Internal enterprise system, so no public demo — happy to walk through the architecture on a call.',
+    body: 'Designed and built from scratch in Java: a Model Context Protocol server exposing production tools to AI assistants over HTTP transport, secured with OAuth. Tool schemas, input validation and least-privilege access on every call. Two public demos below show the same pattern — controller-level tools, scoped write access, confirm-before-write — both with green CI.',
     tags: ['Java', 'MCP', 'HTTP Transport', 'OAuth', 'AI Integration'],
-    links: [],
+    links: [
+      { label: 'MCP demo ↗', href: 'https://github.com/Vansham-1406/mcp-server-java' },
+      { label: 'Weather MCP ↗', href: 'https://github.com/Vansham-1406/weather-mcp-server' },
+    ],
   },
   {
     index: '02',
